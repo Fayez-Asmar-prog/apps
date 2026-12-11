@@ -31,6 +31,8 @@
     .app-icon { width: 60px; height: 60px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 28px; }
     .icon-calc { background: linear-gradient(135deg, #F59E0B, #B45309); }
     .icon-salati { background: linear-gradient(135deg, #10B981, #047857); }
+    .icon-asalni { background: linear-gradient(135deg, #7C3AED, #4F46E5); overflow: hidden; padding: 0; border: 2px solid rgba(245, 158, 11, 0.55); }
+    .icon-asalni img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .app-title h2 { font-size: 1.35rem; font-weight: 800; color: #FFF; }
     .version-tag { display: inline-block; font-size: 0.8rem; background: #243049; color: var(--accent-gold); padding: 2px 10px; border-radius: 12px; font-weight: 700; margin-top: 4px; }
     .desc { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px; }
@@ -40,6 +42,10 @@
     .btn-download { display: flex; align-items: center; justify-content: center; gap: 10px; background: linear-gradient(135deg, #10B981, #059669); color: #FFF; text-decoration: none; font-size: 1.05rem; font-weight: 700; padding: 14px 20px; border-radius: 12px; transition: opacity 0.2s; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3); }
     .btn-download:hover { opacity: 0.92; }
     .btn-calc { background: linear-gradient(135deg, #F59E0B, #D97706); box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3); }
+    .btn-asalni { background: linear-gradient(135deg, #7C3AED, #4F46E5); box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35); }
+    .btn-web { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; background: rgba(255, 255, 255, 0.06); border: 1px solid #334155; color: #E2E8F0; text-decoration: none; font-size: 0.95rem; font-weight: 700; padding: 11px 16px; border-radius: 12px; transition: background 0.2s, border-color 0.2s; }
+    .btn-web:hover { background: rgba(255, 255, 255, 0.12); border-color: var(--accent-gold); color: #FFF; }
+    .btn-group { display: flex; flex-direction: column; }
     footer { text-align: center; margin-top: 60px; color: var(--text-muted); font-size: 0.9rem; border-top: 1px solid var(--border-color); padding-top: 25px; }
   </style>
 </head>
@@ -52,6 +58,37 @@
     </header>
 
     <div class="grid">
+      <!-- لعبة اسألني -->
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="app-icon icon-asalni">
+              <img src="asalni-icon.png" alt="أيقونة لعبة اسألني">
+            </div>
+            <div class="app-title">
+              <h2>لعبة اسألني</h2>
+              <span class="version-tag">الإصدار v1.0.0 • أندرويد + متصفح</span>
+            </div>
+          </div>
+          <p class="desc">لعبة أسئلة ثقافية وتنافسية عربية سريعة وممتعة مع أصدقائك — غرف مباشرة، تحديات يومية، وتخصيص كامل لحسابك بدون إعلانات مزعجة.</p>
+          <ul class="features">
+            <li><span>✓</span> تحدّي الأصدقاء المباشر مع بطاقات التخريب والجولة الحاسمة</li>
+            <li><span>✓</span> طور «مين بيعرفني أكثر؟» (5 أسئلة عنك عبر واتساب)</li>
+            <li><span>✓</span> تحدي اليوم الموحّد (×2 وقت الذروة) + خمّن الصورة المغبّشة</li>
+            <li><span>✓</span> ستريك الأصدقاء 🔥 ودوري الأسبوع وألقاب أسلوب اللعب</li>
+            <li><span>✓</span> مجانية 100% مع تحديثات تلقائية داخل التطبيق</li>
+          </ul>
+        </div>
+        <div class="btn-group">
+          <a href="https://github.com/Fayez-Asmar-prog/asalni-game/releases/latest/download/asalni-v1.0.0.apk" class="btn-download btn-asalni">
+            📥 تحميل لعبة اسألني APK (v1.0.0)
+          </a>
+          <a href="https://fayez-asmar-prog.github.io/asalni-game/" target="_blank" rel="noopener noreferrer" class="btn-web">
+            🌐 العب مباشرة من المتصفح
+          </a>
+        </div>
+      </div>
+
       <!-- تطبيق صلاتي (شغال ومربوط بالرابط المباشر الآن!) -->
       <div class="card">
         <div>
