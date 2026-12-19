@@ -67,7 +67,7 @@
             </div>
             <div class="app-title">
               <h2>لعبة اسألني</h2>
-              <span class="version-tag">الإصدار v1.1.0 • أندرويد + متصفح</span>
+              <span id="asalni-version" class="version-tag">الإصدار v1.2.2 • أندرويد + متصفح</span>
             </div>
           </div>
           <p class="desc">لعبة أسئلة ثقافية وتنافسية عربية سريعة وممتعة مع أصدقائك — غرف مباشرة، تحديات يومية، وتخصيص كامل لحسابك بدون إعلانات مزعجة.</p>
@@ -80,8 +80,8 @@
           </ul>
         </div>
         <div class="btn-group">
-          <a href="https://github.com/Fayez-Asmar-prog/asalni-game/releases/latest/download/asalni-v1.1.0.apk" class="btn-download btn-asalni">
-            📥 تحميل لعبة اسألني APK (v1.1.0)
+          <a id="asalni-apk-link" href="https://github.com/Fayez-Asmar-prog/asalni-game/releases/download/v1.2.2/asalni-v1.2.2.apk" class="btn-download btn-asalni">
+            📥 تحميل لعبة اسألني APK (v1.2.2)
           </a>
           <a href="https://fayez-asmar-prog.github.io/asalni-game/" target="_blank" rel="noopener noreferrer" class="btn-web">
             🌐 العب مباشرة من المتصفح
@@ -141,6 +141,32 @@
       <p>جميع الحقوق محفوظة © أسمر للتطبيقات 2026 • منصة التطبيقات المجانية</p>
     </footer>
   </div>
+  <script>
+    (function () {
+      fetch('https://api.github.com/repos/Fayez-Asmar-prog/asalni-game/releases/latest', {
+        headers: { Accept: 'application/vnd.github+json' }
+      })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (rel) {
+          if (!rel || !rel.tag_name) return;
+          var apk = (rel.assets || []).find(function (a) {
+            return a.name && a.name.toLowerCase().endsWith('.apk') && a.browser_download_url;
+          });
+          if (!apk) return;
+          var tag = rel.tag_name;
+          var link = document.getElementById('asalni-apk-link');
+          var badge = document.getElementById('asalni-version');
+          if (link) {
+            link.href = apk.browser_download_url;
+            link.textContent = '📥 تحميل لعبة اسألني APK (' + tag + ')';
+          }
+          if (badge) {
+            badge.textContent = 'الإصدار ' + tag + ' • أندرويد + متصفح';
+          }
+        })
+        .catch(function () {});
+    })();
+  </script>
 </body>
 </html>
 
